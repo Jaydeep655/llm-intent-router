@@ -1,0 +1,77 @@
+[
+  {
+    "Message": "If I don't want a physical card can i get a virtual version?",
+    "Correct intent": "getting_virtual_card",
+    "TF-IDF said": "order_physical_card"
+  },
+  {
+    "Message": "How long does a transfer take to be confirmed?",
+    "Correct intent": "pending_transfer",
+    "TF-IDF said": "transfer_timing"
+  },
+  {
+    "Message": "whats the exchange charge",
+    "Correct intent": "exchange_charge",
+    "TF-IDF said": "wrong_exchange_rate_for_cash_withdrawal"
+  },
+  {
+    "Message": "How do I retrieve my card from the machine?",
+    "Correct intent": "card_swallowed",
+    "TF-IDF said": "card_not_working"
+  },
+  {
+    "Message": "Hi, i don't know what's going on i've just paid for my top up twice by accident can you help me get a refund please.",
+    "Correct intent": "top_up_reverted",
+    "TF-IDF said": "request_refund"
+  },
+  {
+    "Message": "Why is the exchange rate wrong for my international withdrawal?",
+    "Correct intent": "wrong_exchange_rate_for_cash_withdrawal",
+    "TF-IDF said": "card_payment_wrong_exchange_rate"
+  },
+  {
+    "Message": "I did not get the right amount of money when I used a different country's currency.",
+    "Correct intent": "wrong_exchange_rate_for_cash_withdrawal",
+    "TF-IDF said": "wrong_amount_of_cash_received"
+  },
+  {
+    "Message": "When will the $1 transaction be credited to me?",
+    "Correct intent": "extra_charge_on_statement",
+    "TF-IDF said": "transfer_not_received_by_recipient"
+  },
+  {
+    "Message": "Where can I withdrawal my money?",
+    "Correct intent": "atm_support",
+    "TF-IDF said": "verify_source_of_funds"
+  },
+  {
+    "Message": "How can I withdraw money?",
+    "Correct intent": "atm_support",
+    "TF-IDF said": "declined_cash_withdrawal"
+  },
+  {
+    "Message": "How does my identity get verified?",
+    "Correct intent": "verify_my_identity",
+    "TF-IDF said": "why_verify_identity"
+  },
+  {
+    "Message": "how long does it take to post atm with drawl",
+    "Correct intent": "pending_cash_withdrawal",
+    "TF-IDF said": "card_delivery_estimate"
+  },
+  {
+    "Message": "Can I link another card to my account?",
+    "Correct intent": "card_linking",
+    "TF-IDF said": "getting_spare_card"
+  },
+  {
+    "Message": "How can I unlock the pin?",
+    "Correct intent": "pin_blocked",
+    "TF-IDF said": "get_physical_card"
+  },
+  {
+    "Message": "How long does it take for funds to come through the US to my account?",
+    "Correct intent": "transfer_timing",
+    "TF-IDF said": "card_delivery_estimate"
+  }
+]

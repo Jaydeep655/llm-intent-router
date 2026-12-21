@@ -1,0 +1,6 @@
+{
+  "model": "tfidf_logreg",
+  "accuracy": 0.8906,
+  "macro_f1": 0.8908,
+  "ms_per_message": 0.04
+}

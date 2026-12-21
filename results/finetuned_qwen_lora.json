@@ -1,0 +1,9 @@
+{
+  "model": "finetuned_qwen_lora",
+  "accuracy": 0.9208,
+  "macro_f1": 0.9208,
+  "test_messages": 3080,
+  "trainable_params": 2231680,
+  "train_minutes": 60.5,
+  "checkpoint": "checkpoint-1126"
+}

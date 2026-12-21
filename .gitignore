@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+checkpoints/
+finetuned/
+.streamlit/secrets.toml
