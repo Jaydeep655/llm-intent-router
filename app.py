@@ -8,6 +8,7 @@ import streamlit as st
 import torch
 
 import ui
+from routing import pretty, team
 
 st.set_page_config(page_title="LLM Intent Router", page_icon=":material/alt_route:", layout="wide")
 ui.setup("#6D28D9", "#EDE9FE")
@@ -19,22 +20,6 @@ EXAMPLES = ["I still haven't received my new card, it's been two weeks",
             "My transfer to my landlord is showing as pending since yesterday",
             "Can I top up my account with Apple Pay?",
             "What exchange rate do you use if I pay in euros?"]
-TEAMS = [("Fraud and security", ["compromised", "stolen", "lost_or_stolen", "unrecognised", "not_recognised", "disposable", "passcode",
-                                 "pin", "verify", "identity", "why_verify"]),
-         ("Cards", ["card"]), ("Transfers", ["transfer", "beneficiary", "receiving_money"]),
-         ("Top-ups", ["top_up", "topping_up"]), ("Cash and ATM", ["cash", "atm"]),
-         ("Payments and FX", ["exchange", "currenc", "fiat", "payment", "direct_debit", "refund", "extra_charge",
-                              "pending", "declined", "reverted", "balance"]),
-         ("Account", ["account", "age_limit", "country_support", "edit_personal", "terminate", "apple_pay",
-                      "virtual", "get_physical"])]
-
-
-def team(intent):
-    return next((t for t, keys in TEAMS if any(k in intent for k in keys)), "General support")
-
-
-def pretty(intent):
-    return intent.replace("_", " ").capitalize()
 
 
 @st.cache_resource(show_spinner="Loading the fine-tuned model (first visit takes about a minute)...")

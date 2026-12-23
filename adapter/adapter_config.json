@@ -1,7 +1,7 @@
 {
   "alpha_pattern": {},
   "auto_mapping": null,
-  "base_model_name_or_path": "C:/Users/jayde/AppData/Local/Temp/claude/s/943100319268/scratchpad/ft/qwen",
+  "base_model_name_or_path": "Qwen/Qwen2.5-0.5B",
   "bias": "none",
   "fan_in_fan_out": false,
   "inference_mode": true,

@@ -1,0 +1,57 @@
+{
+  "accuracy_finetuned": 0.9208,
+  "accuracy_tfidf": 0.8906,
+  "errors_finetuned": 244,
+  "errors_tfidf": 337,
+  "only_finetuned_right": 185,
+  "only_tfidf_right": 92,
+  "both_wrong": 152,
+  "intents_better": 46,
+  "intents_worse": 20,
+  "intents_over_90": [
+    53,
+    43
+  ],
+  "top_confusions": [
+    {
+      "actual": "lost_or_stolen_card",
+      "predicted": "cash_withdrawal_not_recognised",
+      "messages": 5
+    },
+    {
+      "actual": "card_arrival",
+      "predicted": "card_delivery_estimate",
+      "messages": 4
+    },
+    {
+      "actual": "card_payment_not_recognised",
+      "predicted": "compromised_card",
+      "messages": 4
+    },
+    {
+      "actual": "fiat_currency_support",
+      "predicted": "exchange_via_app",
+      "messages": 3
+    },
+    {
+      "actual": "card_delivery_estimate",
+      "predicted": "card_arrival",
+      "messages": 3
+    },
+    {
+      "actual": "top_up_by_bank_transfer_charge",
+      "predicted": "transfer_fee_charged",
+      "messages": 3
+    },
+    {
+      "actual": "wrong_amount_of_cash_received",
+      "predicted": "declined_cash_withdrawal",
+      "messages": 3
+    },
+    {
+      "actual": "top_up_reverted",
+      "predicted": "top_up_failed",
+      "messages": 3
+    }
+  ]
+}

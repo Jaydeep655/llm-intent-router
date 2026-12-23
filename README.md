@@ -1,11 +1,15 @@
 # Banking intent router: fine-tuned LLM vs a classic baseline
 
+[![tests](https://github.com/Jaydeep655/llm-intent-router/actions/workflows/tests.yml/badge.svg)](https://github.com/Jaydeep655/llm-intent-router/actions/workflows/tests.yml)
+
 **Live demo:** https://jaydeep-intent-router.streamlit.app
 
 Support teams need each incoming message routed to the right queue. This project fine-tunes
 **Qwen2.5-0.5B with LoRA** to classify customer messages into the 77 intents of the
 [Banking77](https://huggingface.co/datasets/PolyAI/banking77) dataset, and asks whether that beats a much
 cheaper TF-IDF model trained on exactly the same data.
+
+![A message routed to the fraud team, with confidence and the baseline's answer](docs/demo.png)
 
 ## Results (3,080 held-out test messages, scored once)
 
@@ -19,6 +23,23 @@ fixed 185 messages TF-IDF got wrong and missed 92 that TF-IDF got right; both mi
 that share words with the wrong intent, such as *"If I don't want a physical card can I get a virtual version?"*
 (TF-IDF said `order_physical_card`). The takeaway: fine-tuning buys about 3 points (a 28% cut in errors) at a much
 higher serving cost, which is worth it when a misrouted ticket is expensive.
+
+![Errors and agreement between the two models](docs/comparison.png)
+
+### Where it still fails
+
+The fine-tuned model is better on 46 of the 77 intents, worse on 20 and level on 11. It routes at least 90% of messages
+correctly for 53 intents, against 43 for TF-IDF. The hardest intents are close neighbours:
+
+![The 12 hardest intents](docs/hardest_intents.png)
+
+![Most common mix-ups](docs/mixups.png)
+
+One weakness matters more than the averages: it catches fewer `lost_or_stolen_card` messages than TF-IDF does. In a real
+bank that intent would need its own check before this model went live.
+
+`python charts.py` redraws these from `docs/test_predictions.json`, which holds both models' answers to all 3,080
+messages. `pytest` checks that the published accuracy matches them.
 
 ## How it was trained
 
